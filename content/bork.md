@@ -111,6 +111,23 @@ header .post-title,
     border: 0;
 }
 
+.ref-video-portrait-wrapper {
+    max-width: 440px;
+    margin: 16px auto 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.ref-video-portrait-wrapper video {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+    background: #000;
+    outline: none;
+}
+
 .ref-comment-block {
     background: rgba(0, 5, 5, 0.55);
     border-left: 3px solid #7970a9;
@@ -222,9 +239,9 @@ header .post-title,
     <div class="bork-ref-card">
         <div class="ref-meta">
             <span class="ref-badge">Референс 3</span>
-            <span class="ref-tag">Video File • Flume Electronic</span>
+            <span class="ref-tag">Downloads • Flume Electronic</span>
         </div>
-        <h2 class="ref-title">Современная электроника & Лакшари звук</h2>
+        <h2 class="ref-title">Текстурная электроника (Flume style)</h2>
 
         <div class="ref-video-wrapper">
             <video controls playsinline preload="metadata">
@@ -236,11 +253,34 @@ header .post-title,
         <div class="ref-comment-block">
             <div class="ref-comment-label">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Комментарии по саунду</span>
+                <span>Комментарий по саунду</span>
             </div>
             <p class="ref-comment-text">
                 Это вариант больше к современной электронике, текстура а-ля Flume, мне кажется это тоже может сработать.
             </p>
+        </div>
+    </div>
+
+    <!-- Референс 4 -->
+    <div class="bork-ref-card">
+        <div class="ref-meta">
+            <span class="ref-badge">Референс 4</span>
+            <span class="ref-tag">Telegram Desktop • Luxury Electronic</span>
+        </div>
+        <h2 class="ref-title">Лакшари звук для премиального продукта</h2>
+
+        <div class="ref-video-portrait-wrapper">
+            <video controls playsinline preload="metadata">
+                <source src="/videos/AQNtLQUuDxJMUnHX0YyV_MSRgcHyrwQPYNU_4YxNfBSnd1jHsR_gmolZtdaFqE6.mp4" type="video/mp4">
+                Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+        </div>
+
+        <div class="ref-comment-block">
+            <div class="ref-comment-label">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Комментарий по саунду</span>
+            </div>
             <p class="ref-comment-text">
                 Очень хорошее предложение как можно сделать лакшари звук для дорогого продукта, при этом эксперимент с электроникой идеально дополняет общий визуал.
             </p>
