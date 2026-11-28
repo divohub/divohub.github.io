@@ -1,34 +1,27 @@
 {{ define "main" }}
     <div class="posts">
-        {{ range .Site.RegularPages.ByWeight }}
-            {{ if eq .Type "works" }}
-                <article class="post on-list">
-                    <h1 class="post-title">
-                        {{ .Title | markdownify }}
-                    </h1>
+        {{ $works := where .Site.RegularPages.ByWeight "Type" "works" }}
+        {{ range $idx, $work := $works }}
+            <article class="post on-list">
+                <h1 class="post-title">
+                    {{ $work.Title | markdownify }}
+                </h1>
 
-                    {{ if .Params.video }}
-                    <div style="position: relative; padding-top: 56.25%; width: 100%">
-                        <iframe src="{{ .Params.video }}"
-                            allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;"
-                            frameborder="0"
-                            allowfullscreen
-                            style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;">
-                        </iframe>
-                    </div>
-                    {{ end }}
+                {{ if $work.Params.video }}
+                    {{ partial "work-player.html" (dict "video" $work.Params.video "preview" $work.Params.preview "poster" $work.Params.poster "title" $work.Title "index" $idx) }}
+                {{ end }}
 
-                    <div class="post-content">
-                        {{ .Content }}
-                    </div>
+                <div class="post-content">
+                    {{ $work.Content }}
+                </div>
 
-                    {{ if .Params.client }}
-                    <div class="post-meta">
-                        <span class="client">Client: {{ .Params.client }}</span>
-                    </div>
-                    {{ end }}
-                </article>
-            {{ end }}
+                {{ if $work.Params.client }}
+                <div class="post-meta">
+                    <span class="client">Client: {{ $work.Params.client }}</span>
+                </div>
+                {{ end }}
+            </article>
         {{ end }}
     </div>
+    {{ partial "work-player-script.html" . }}
 {{ end }}

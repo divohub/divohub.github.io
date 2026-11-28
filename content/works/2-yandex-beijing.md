@@ -4,7 +4,9 @@ date: 2024-03-19
 draft: false
 type: works
 weight: 2
-video: "https://kinescope.io/embed/w4YeWo7ZHbCARtZaQDNzqF"
+video: "https://media.77.239.100.237.sslip.io/works/04-yandex-beijing.mp4"
+preview: "/media/previews/04-yandex-beijing.mp4"
+poster: "/media/posters/04-yandex-beijing.webp"
 client: "Yandex"
 description: "Music and Sound Design for Yandex presertation in Beijing made in collaboration with phygital.team."
 ---

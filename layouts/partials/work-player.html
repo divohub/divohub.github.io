@@ -1,0 +1,35 @@
+{{- $video := .video -}}
+{{- $preview := .preview -}}
+{{- $poster := .poster -}}
+{{- $title := .title -}}
+{{- $index := cond (isset . "index") .index 99 -}}
+<div class="work-player"
+     data-video-src="{{ $video }}"
+     data-poster="{{ $poster }}"
+     role="button"
+     tabindex="0"
+     aria-label="Play {{ $title }}">
+    <video class="work-preview"
+           {{- if lt $index 2 }}
+           src="{{ $preview }}"
+           autoplay
+           preload="auto"
+           {{- else }}
+           data-preview-src="{{ $preview }}"
+           preload="none"
+           {{- end }}
+           {{- if $poster }}
+           poster="{{ $poster }}"
+           {{- end }}
+           muted
+           loop
+           playsinline
+           disablepictureinpicture
+           disableremoteplayback>
+    </video>
+    <button class="work-play-btn" type="button" aria-label="Play {{ $title }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="8,5 20,12 8,19"></polygon>
+        </svg>
+    </button>
+</div>

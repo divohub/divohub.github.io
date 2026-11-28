@@ -30,3 +30,76 @@
 article {
     margin-bottom: 3rem !important;
 }
+
+/* Нативный быстрый плеер портфолио с мгновенным превью-лупом */
+.work-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(191, 205, 224, 0.12);
+}
+
+.work-player.is-playing {
+    cursor: default;
+}
+
+.work-player:focus-visible {
+    outline: 2px solid #7970a9;
+    outline-offset: 3px;
+}
+
+.work-player video.work-preview,
+.work-player video.work-full {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #000;
+    object-fit: cover;
+}
+
+.work-player video.work-full {
+    object-fit: contain;
+    outline: none;
+}
+
+.work-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(0, 5, 5, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    pointer-events: none;
+}
+
+.work-play-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+    margin-left: 3px;
+}
+
+.work-player:hover .work-play-btn {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: rgba(121, 112, 169, 0.82);
+    border-color: rgba(255, 255, 255, 0.55);
+}

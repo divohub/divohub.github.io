@@ -1,26 +1,18 @@
-{{ $works := slice }}
-{{ range .Site.RegularPages }}
-    {{ if eq .Type "works" }}
-        {{ $works = $works | append . }}
-    {{ end }}
-{{ end }}
+{{ $works := where .Site.RegularPages.ByWeight "Type" "works" }}
 
 <div class="works-grid">
-    {{ range $works }}
+    {{ range $idx, $work := $works }}
     <div class="work-item">
-        <h3>{{ .Title }}</h3>
-        {{ if .Params.video }}
+        <h3>{{ $work.Title }}</h3>
+        {{ if $work.Params.video }}
         <div class="video-container">
-            <iframe src="{{ .Params.video }}"
-                allow="autoplay; fullscreen; picture-in-picture"
-                frameborder="0"
-                allowfullscreen>
-            </iframe>
+            {{ partial "work-player.html" (dict "video" $work.Params.video "preview" $work.Params.preview "poster" $work.Params.poster "title" $work.Title "index" $idx) }}
         </div>
         {{ end }}
         <div class="work-description">
-            {{ .Content }}
+            {{ $work.Content }}
         </div>
     </div>
     {{ end }}
 </div>
+{{ partial "work-player-script.html" . }}

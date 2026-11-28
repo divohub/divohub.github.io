@@ -1,1 +1,13 @@
+{{- if not (.Scratch.Get "extraHeadRendered") -}}
+{{- .Scratch.Set "extraHeadRendered" true -}}
 <link rel="stylesheet" href="/css/custom.css">
+{{- if .IsHome }}
+<link rel="preconnect" href="https://media.77.239.100.237.sslip.io" crossorigin>
+<link rel="dns-prefetch" href="https://media.77.239.100.237.sslip.io">
+{{- range first 2 (where .Site.RegularPages.ByWeight "Type" "works") }}
+{{- with .Params.poster }}
+<link rel="preload" as="image" href="{{ . }}" fetchpriority="high">
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end -}}
