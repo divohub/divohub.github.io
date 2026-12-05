@@ -1,0 +1,113 @@
+{{- $page := .page -}}
+{{- $desc := .desc -}}
+{{- $ogImage := .ogImage -}}
+{{- $baseURL := $page.Site.BaseURL -}}
+{{- $personID := printf "%s#person" $baseURL -}}
+{{- $websiteID := printf "%s#website" $baseURL -}}
+{{- $serviceID := printf "%s#service" $baseURL -}}
+
+{{- $person := dict
+    "@type" "Person"
+    "@id" $personID
+    "name" "Fedor Kupryakov"
+    "alternateName" (slice "Фёдор Купряков" "Федор Купряков" "Fyodor Kupryakov" "divosound" "divohub")
+    "jobTitle" (slice "Sound Designer" "Composer" "Саунд-дизайнер" "Композитор")
+    "description" "Fedor Kupryakov (Фёдор Купряков, divosound) is a sound designer, composer, and software developer creating original music, sound design, and audio post-production for commercials, films, presentations, events, and games. Clients include Yandex, Mr Porter, Roger Gallet, Aurora, Sila Sveta, Clim Studio."
+    "url" $baseURL
+    "image" ("/media/posters/01-yandex-youngcon.webp" | absURL)
+    "knowsAbout" (slice "Sound Design" "Music Production" "Audio Post-Production" "Foley" "Game Audio" "Саунд-дизайн" "Звуковой дизайн" "Композиция" "Озвучка рекламы и видео")
+    "knowsLanguage" (slice "ru" "en")
+    "sameAs" (slice
+        "https://github.com/divohub"
+        "https://t.me/divosound"
+        "https://t.me/httpdivo"
+        "https://instagram.com/divo.divo.divo"
+    )
+-}}
+
+{{- $website := dict
+    "@type" "WebSite"
+    "@id" $websiteID
+    "name" "Fedor Kupryakov (divosound) — Sound Design & Music"
+    "alternateName" "Фёдор Купряков (divosound) — Саунд-дизайн и музыка"
+    "url" $baseURL
+    "inLanguage" (slice "en" "ru")
+    "author" (dict "@id" $personID)
+    "publisher" (dict "@id" $personID)
+-}}
+
+{{- $graph := slice $person $website -}}
+
+{{- if or $page.IsHome (eq $page.RelPermalink "/ru/sound-design/") -}}
+    {{- $service := dict
+        "@type" "Service"
+        "@id" $serviceID
+        "name" "Sound Design & Music Production — divosound (Саунд-дизайн на заказ)"
+        "alternateName" "Сделать саунд-дизайн и музыку на заказ — Фёдор Купряков"
+        "provider" (dict "@id" $personID)
+        "serviceType" (slice "Sound Design" "Music Composition" "Audio Post-Production" "Саунд-дизайн" "Саунд-дизайн для видео и рекламы" "Саунд-дизайн для игр" "Саунд-дизайн презентаций")
+        "areaServed" (slice "Worldwide" "Russia")
+        "availableLanguage" (slice "Russian" "English")
+        "url" ("ru/sound-design/" | absURL)
+        "description" $desc
+    -}}
+    {{- $graph = $graph | append $service -}}
+{{- end -}}
+
+{{- if and (eq $page.Type "works") $page.IsPage -}}
+    {{- $video := dict
+        "@type" "VideoObject"
+        "name" $page.Title
+        "description" $desc
+        "thumbnailUrl" $ogImage
+        "contentUrl" $page.Params.video
+        "uploadDate" ($page.Date.Format "2006-01-02")
+        "creator" (dict "@id" $personID)
+        "author" (dict "@id" $personID)
+    -}}
+    {{- $graph = $graph | append $video -}}
+{{- end -}}
+
+{{- if eq $page.RelPermalink "/ru/sound-design/" -}}
+    {{- $faq := dict
+        "@type" "FAQPage"
+        "mainEntity" (slice
+            (dict
+                "@type" "Question"
+                "name" "Как заказать саунд-дизайн и что нужно для старта?"
+                "acceptedAnswer" (dict
+                    "@type" "Answer"
+                    "text" "Достаточно написать в Telegram (@httpdivo) и прислать видео, черновой монтаж или бриф с референсами по настроению, хронометражом и дедлайном. После этого оцениваю сроки и стоимость."
+                )
+            )
+            (dict
+                "@type" "Question"
+                "name" "Сколько времени занимает сделать саунд-дизайн для ролика?"
+                "acceptedAnswer" (dict
+                    "@type" "Answer"
+                    "text" "Для рекламного или моушн-ролика 15–60 секунд обычно 2–5 дней в зависимости от сложности, наличия оригинальной музыки и количества правок. Возможны срочные релизы под ивенты и конференции."
+                )
+            )
+            (dict
+                "@type" "Question"
+                "name" "Можно ли заказать одновременно музыку и саунд-дизайн?"
+                "acceptedAnswer" (dict
+                    "@type" "Answer"
+                    "text" "Да. Работаю как комплексно (оригинальная музыка + саунд-дизайн + сведение и мастеринг), так и точечно — только SFX, атмосферы или доработка звука под готовый трек."
+                )
+            )
+            (dict
+                "@type" "Question"
+                "name" "В каком формате передаются финальные файлы?"
+                "acceptedAnswer" (dict
+                    "@type" "Answer"
+                    "text" "Передаю мастер-микс в WAV (24-bit / 48 kHz), версию с нужной громкостью (LUFS под YouTube, соцсети, сцену или ТВ), а также раздельные стемы (музыка, SFX, голос) по запросу."
+                )
+            )
+        )
+    -}}
+    {{- $graph = $graph | append $faq -}}
+{{- end -}}
+
+{{- $schema := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

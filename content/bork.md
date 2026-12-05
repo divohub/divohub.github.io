@@ -2,6 +2,7 @@
 title = "Bork — Музыкальные референсы"
 date = 2026-10-21
 layout = "page"
+noindex = true
 aliases = ["/bork-refs", "/refs-bork"]
 +++
 

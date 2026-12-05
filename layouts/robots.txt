@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /bork/
+Disallow: /bork-refs/
+Disallow: /refs-bork/
+Disallow: /freedom/
+Disallow: /freedom-refs/
+Disallow: /refs-freedom/
+
+Sitemap: {{ "sitemap.xml" | absURL }}

@@ -5,6 +5,79 @@
     font-weight: 600 !important;
 }
 
+.post-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.post-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Вводный блок на главной */
+.home-intro {
+    max-width: 800px;
+    margin: 0 auto 2.5rem auto;
+    padding: 1.6rem 0 1.8rem 0;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.22);
+}
+
+.home-intro__title {
+    margin: 0 0 0.85rem 0;
+    font-size: 1.85rem;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.home-intro__lead,
+.home-intro__ru {
+    margin: 0 0 0.75rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.home-intro__ru {
+    opacity: 0.88;
+}
+
+.home-intro__actions,
+.work-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.intro-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(127, 127, 127, 0.35);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+}
+
+.intro-btn:hover {
+    border-color: #254441;
+    background: rgba(37, 68, 65, 0.14);
+    transform: translateY(-1px);
+}
+
+.intro-btn--primary {
+    background: #254441;
+    border-color: #254441;
+    color: #fff !important;
+}
+
+.intro-btn--primary:hover {
+    background: #2f5753;
+    border-color: #2f5753;
+}
+
 /* Стили для контента поста */
 .post-content {
     margin-top: 2rem !important;
@@ -29,6 +102,96 @@
 /* Стили для статьи */
 article {
     margin-bottom: 3rem !important;
+}
+
+.work-credit-meta {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(127, 127, 127, 0.22);
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.work-credit-meta p {
+    margin: 0.3rem 0;
+}
+
+/* RU landing page */
+.ru-landing {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.68;
+}
+
+.ru-landing h1 {
+    margin: 0 0 1rem 0;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+
+.ru-landing h2 {
+    margin: 2.2rem 0 0.85rem 0;
+    font-size: 1.35rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.ru-landing ul,
+.ru-landing ol {
+    padding-left: 1.25rem;
+}
+
+.ru-landing li {
+    margin-bottom: 0.55rem;
+}
+
+.ru-faq details {
+    margin-bottom: 0.8rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(127, 127, 127, 0.24);
+    border-radius: 8px;
+}
+
+.ru-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ru-faq details p {
+    margin: 0.65rem 0 0 0;
+    opacity: 0.92;
+}
+
+/* Footer */
+.copyright {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    margin-bottom: 0.45rem;
+}
+
+.copyright svg {
+    opacity: 0.8;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.82;
+}
+
+.footer-links a {
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
 }
 
 /* Нативный быстрый плеер портфолио с мгновенным превью-лупом */

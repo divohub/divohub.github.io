@@ -1,11 +1,26 @@
 {{ define "main" }}
+    <section class="home-intro">
+        <h1 class="home-intro__title">Fedor Kupryakov — Sound Design &amp; Music</h1>
+        <p class="home-intro__lead">
+            Sound designer &amp; composer (<strong>divosound</strong>). Original music, sound design, and audio post-production for commercials, motion design, tech events, and games — Yandex, Mr Porter, Roger Gallet, Aurora, Sila Sveta.
+        </p>
+        <p class="home-intro__ru" lang="ru">
+            <strong>Фёдор Купряков</strong> — саунд-дизайнер и композитор. Саунд-дизайн и музыка на заказ для рекламы, видео, презентаций и игр.
+        </p>
+        <div class="home-intro__actions">
+            <a class="intro-btn intro-btn--primary" href="https://t.me/httpdivo" target="_blank" rel="noopener">Telegram @httpdivo</a>
+            <a class="intro-btn" href="/ru/sound-design/" lang="ru">Саунд-дизайн (RU)</a>
+            <a class="intro-btn" href="/contact/">Contact</a>
+        </div>
+    </section>
+
     <div class="posts">
         {{ $works := where .Site.RegularPages.ByWeight "Type" "works" }}
         {{ range $idx, $work := $works }}
             <article class="post on-list">
-                <h1 class="post-title">
-                    {{ $work.Title | markdownify }}
-                </h1>
+                <h2 class="post-title">
+                    <a href="{{ $work.RelPermalink }}">{{ $work.Title | markdownify }}</a>
+                </h2>
 
                 {{ if $work.Params.video }}
                     {{ partial "work-player.html" (dict "video" $work.Params.video "preview" $work.Params.preview "poster" $work.Params.poster "title" $work.Title "index" $idx) }}

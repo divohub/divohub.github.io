@@ -1,18 +1,20 @@
-baseURL = "https://divosound.com/"
-title = "Music and Sound Design"
+baseURL = "https://divohub.github.io/"
+languageCode = "en-us"
+title = "Fedor Kupryakov (divosound) — Sound Design & Music"
 theme = "hello-friend-ng"
 environment = "production"
+enableRobotsTXT = true
 
 [params]
   # Main sections of your site
   mainSections = ["works", "posts"]
-  
+
   # Theme features
   enableThemeToggle = true
   enableSharingButtons = true
   enableReadingTime = true
   enableGitInfo = false
-  
+
   # Content
   contentTypeName = "posts"
   defaultTheme = "dark"
@@ -21,16 +23,16 @@ environment = "production"
   dateformNum = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04"
 
-  # Subtitle for home
-  homeSubtitle = "Creating distinctive soundscapes to enhance your visual projects"
+  # Author & Metadata
+  author = "Fedor Kupryakov (Фёдор Купряков)"
+  homeSubtitle = "Fedor Kupryakov (Фёдор Купряков, divosound) — Sound Designer & Composer. Sound design, original music, and audio post-production for commercials, video, events, and games. Саунд-дизайн и музыка на заказ."
+  description = "Fedor Kupryakov (Фёдор Купряков, divosound) — Sound Designer & Composer. Music and sound design for Yandex, Mr Porter, Roger Gallet, Aurora, Sila Sveta. Саунд-дизайн для видео, рекламы, презентаций и игр."
+  keywords = "Fedor Kupryakov, Fyodor Kupryakov, Фёдор Купряков, Федор Купряков, divosound, sound design, sound designer, composer, audio post-production, саунд-дизайн, саунд-дизайнер, заказать саунд-дизайн, сделать саунд-дизайн"
+  images = ["/media/posters/01-yandex-youngcon.webp"]
+  themeColor = "#000505"
 
   # Set disableReadOtherPosts to true in order to hide the links to other posts.
   disableReadOtherPosts = true
-
-  # Metadata mostly used in document's head
-  description = "Music and Sound Design Portfolio"
-  keywords = "music, sound design, portfolio"
-  images = [""]
 
   # Custom colors
   [params.colors]
@@ -43,7 +45,6 @@ environment = "production"
     rss = false
     copyright = true
     author = true
-
     topText = []
     bottomText = []
 
@@ -59,9 +60,11 @@ environment = "production"
 
 [languages]
   [languages.en]
-    title = "Music and Sound Design"
-    subtitle = "Sound Designer & Composer"
-    copyright = "© 2025 All Rights Reserved"
+    title = "Fedor Kupryakov (divosound) — Sound Design & Music"
+    copyright = "© 2026 Fedor Kupryakov (divosound)"
+
+    [languages.en.params]
+      subtitle = "Sound Designer & Composer"
 
     [languages.en.params.logo]
       logoText = "divosound"
@@ -75,24 +78,28 @@ environment = "production"
     url = "/"
     weight = 1
   [[menu.main]]
+    identifier = "ru"
+    name = "Саунд-дизайн"
+    url = "/ru/sound-design/"
+    weight = 2
+  [[menu.main]]
     identifier = "blog"
     name = "Blog"
-    url = "/posts"
-    weight = 2
+    url = "/posts/"
+    weight = 3
   [[menu.main]]
     identifier = "contact"
     name = "Contact"
-    url = "/contact"
-    weight = 3
+    url = "/contact/"
+    weight = 4
 
 # Social icons
 [[params.social]]
-  name = "email"
-  url  = "mailto:hihi@divosound.com"
+  name = "telegram"
+  url  = "https://t.me/httpdivo"
 
 [params.Logo]
   LogoHomeLink = "/"
   logoText = "divosound"
   logoCursorColor = "#254441"
   logoCursorAnimate = "1s"
-

@@ -2,6 +2,7 @@
 title = "Freedom App — Музыкальные референсы"
 date = 2026-11-28
 layout = "page"
+noindex = true
 aliases = ["/freedom-refs", "/refs-freedom"]
 +++
 

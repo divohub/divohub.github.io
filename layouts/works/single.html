@@ -1,0 +1,29 @@
+{{ define "main" }}
+    <main class="post">
+        <article>
+            <h1 class="post-title">{{ .Title | markdownify }}</h1>
+
+            {{ if .Params.video }}
+                {{ partial "work-player.html" (dict "video" .Params.video "preview" .Params.preview "poster" .Params.poster "title" .Title "index" 0) }}
+            {{ end }}
+
+            <div class="post-content">
+                {{ .Content }}
+            </div>
+
+            <div class="work-credit-meta">
+                {{ if .Params.client }}
+                <p><strong>Client:</strong> {{ .Params.client }}</p>
+                {{ end }}
+                <p><strong>Audio / Sound Design:</strong> Fedor Kupryakov (Фёдор Купряков) — divosound</p>
+            </div>
+
+            <div class="work-nav-links">
+                <a class="intro-btn" href="/">← All Works</a>
+                <a class="intro-btn" href="/ru/sound-design/" lang="ru">Заказать саунд-дизайн (RU)</a>
+                <a class="intro-btn intro-btn--primary" href="https://t.me/httpdivo" target="_blank" rel="noopener">Telegram @httpdivo</a>
+            </div>
+        </article>
+    </main>
+    {{ partial "work-player-script.html" . }}
+{{ end }}
