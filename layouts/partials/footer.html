@@ -1,19 +1,37 @@
+{{- $isRu := eq .Site.Language.Lang "ru" -}}
+{{- $altHref := "/ru/" -}}
+{{- $altLabel := "RU" -}}
+{{- if $isRu -}}
+    {{- $altHref = "/" -}}
+    {{- $altLabel = "EN" -}}
+{{- end -}}
+{{- range .Translations -}}
+    {{- $altHref = .RelPermalink -}}
+{{- end -}}
 <footer class="footer">
     <div class="by_farbox">
         <p class="copyright">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-music" style="vertical-align: middle; margin-right: 8px;"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-            Fedor Kupryakov (Фёдор Купряков) · divosound
+            {{ if $isRu }}Фёдор Купряков · divosound{{ else }}Fedor Kupryakov · divosound{{ end }}
         </p>
         <p class="footer-links">
-            <a href="/">Portfolio</a>
-            <span>·</span>
-            <a href="/ru/sound-design/">Саунд-дизайн (RU)</a>
+            {{ if $isRu }}
+                <a href="/ru/">Работы</a>
+                <span>·</span>
+                <a href="/ru/about/">Обо мне</a>
+                <span>·</span>
+                <a href="/ru/contact/">Контакты</a>
+            {{ else }}
+                <a href="/">Works</a>
+                <span>·</span>
+                <a href="/about/">About</a>
+                <span>·</span>
+                <a href="/contact/">Contact</a>
+            {{ end }}
             <span>·</span>
             <a href="https://t.me/httpdivo" target="_blank" rel="noopener">Telegram</a>
             <span>·</span>
-            <a href="https://t.me/divosound" target="_blank" rel="noopener">Channel</a>
-            <span>·</span>
-            <a href="https://github.com/divohub" target="_blank" rel="noopener">GitHub</a>
+            <a href="{{ $altHref }}">{{ $altLabel }}</a>
         </p>
     </div>
 </footer>

@@ -1,3 +1,51 @@
+/* Переключатель языка в шапке */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0.85rem 0 0.35rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+}
+
+.lang-switch__item {
+    text-decoration: none;
+    opacity: 0.55;
+    transition: opacity 0.15s ease;
+}
+
+.lang-switch__item:hover {
+    opacity: 1;
+}
+
+.lang-switch__item.is-active {
+    opacity: 1;
+    font-weight: 700;
+    border-bottom: 1.5px solid #254441;
+    padding-bottom: 1px;
+}
+
+.lang-switch__sep {
+    opacity: 0.3;
+    user-select: none;
+}
+
+/* Минималистичная подпись на главной над работами */
+.portfolio-tagline {
+    max-width: 800px;
+    margin: 0 auto 0.5rem auto;
+    padding: 0.85rem 0 0.4rem 0;
+}
+
+.portfolio-tagline h1 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    opacity: 0.65;
+}
+
 /* Стили для заголовка поста */
 .post-title {
     margin-bottom: 2rem !important;
@@ -15,38 +63,13 @@
     text-underline-offset: 4px;
 }
 
-/* Вводный блок на главной */
-.home-intro {
-    max-width: 800px;
-    margin: 0 auto 2.5rem auto;
-    padding: 1.6rem 0 1.8rem 0;
-    border-bottom: 1px solid rgba(127, 127, 127, 0.22);
-}
-
-.home-intro__title {
-    margin: 0 0 0.85rem 0;
-    font-size: 1.85rem;
-    line-height: 1.25;
-    font-weight: 700;
-}
-
-.home-intro__lead,
-.home-intro__ru {
-    margin: 0 0 0.75rem 0;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-.home-intro__ru {
-    opacity: 0.88;
-}
-
-.home-intro__actions,
+/* Кнопки действий (About / Works single) */
+.page-actions,
 .work-nav-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.25rem;
+    margin-top: 1.35rem;
 }
 
 .intro-btn {
@@ -116,48 +139,48 @@ article {
     margin: 0.3rem 0;
 }
 
-/* RU landing page */
-.ru-landing {
+/* Страница About / Обо мне */
+.about-page {
     max-width: 800px;
     margin: 0 auto;
     line-height: 1.68;
 }
 
-.ru-landing h1 {
+.about-page h1 {
     margin: 0 0 1rem 0;
-    font-size: 1.9rem;
+    font-size: 1.85rem;
     line-height: 1.25;
 }
 
-.ru-landing h2 {
+.about-page h2 {
     margin: 2.2rem 0 0.85rem 0;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     padding-bottom: 0.35rem;
     border-bottom: 1px solid rgba(127, 127, 127, 0.2);
 }
 
-.ru-landing ul,
-.ru-landing ol {
+.about-page ul,
+.about-page ol {
     padding-left: 1.25rem;
 }
 
-.ru-landing li {
+.about-page li {
     margin-bottom: 0.55rem;
 }
 
-.ru-faq details {
-    margin-bottom: 0.8rem;
+.faq-list details {
+    margin-bottom: 0.75rem;
     padding: 0.85rem 1rem;
     border: 1px solid rgba(127, 127, 127, 0.24);
     border-radius: 8px;
 }
 
-.ru-faq summary {
+.faq-list summary {
     cursor: pointer;
     font-weight: 600;
 }
 
-.ru-faq details p {
+.faq-list details p {
     margin: 0.65rem 0 0 0;
     opacity: 0.92;
 }

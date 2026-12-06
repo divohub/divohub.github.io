@@ -1,21 +1,18 @@
 baseURL = "https://divohub.github.io/"
-languageCode = "en-us"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 title = "Fedor Kupryakov (divosound) — Sound Design & Music"
 theme = "hello-friend-ng"
 environment = "production"
 enableRobotsTXT = true
 
 [params]
-  # Main sections of your site
   mainSections = ["works", "posts"]
-
-  # Theme features
   enableThemeToggle = true
   enableSharingButtons = true
   enableReadingTime = true
   enableGitInfo = false
 
-  # Content
   contentTypeName = "posts"
   defaultTheme = "dark"
   dateform = "Jan 2, 2006"
@@ -23,18 +20,10 @@ enableRobotsTXT = true
   dateformNum = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04"
 
-  # Author & Metadata
-  author = "Fedor Kupryakov (Фёдор Купряков)"
-  homeSubtitle = "Fedor Kupryakov (Фёдор Купряков, divosound) — Sound Designer & Composer. Sound design, original music, and audio post-production for commercials, video, events, and games. Саунд-дизайн и музыка на заказ."
-  description = "Fedor Kupryakov (Фёдор Купряков, divosound) — Sound Designer & Composer. Music and sound design for Yandex, Mr Porter, Roger Gallet, Aurora, Sila Sveta. Саунд-дизайн для видео, рекламы, презентаций и игр."
-  keywords = "Fedor Kupryakov, Fyodor Kupryakov, Фёдор Купряков, Федор Купряков, divosound, sound design, sound designer, composer, audio post-production, саунд-дизайн, саунд-дизайнер, заказать саунд-дизайн, сделать саунд-дизайн"
+  disableReadOtherPosts = true
   images = ["/media/posters/01-yandex-youngcon.webp"]
   themeColor = "#000505"
 
-  # Set disableReadOtherPosts to true in order to hide the links to other posts.
-  disableReadOtherPosts = true
-
-  # Custom colors
   [params.colors]
     background = "#000505"
     foreground = "#bfcde0"
@@ -48,11 +37,15 @@ enableRobotsTXT = true
     topText = []
     bottomText = []
 
-  # Colors for favicons
   [params.favicon.color]
     mask = "#000505"
     msapplication = "#000505"
     theme = "#000505"
+
+  [params.logo]
+    logoText = "divosound"
+    logoCursorColor = "#254441"
+    logoCursorAnimate = "1s"
 
 [params.portrait]
   path = ""
@@ -60,46 +53,82 @@ enableRobotsTXT = true
 
 [languages]
   [languages.en]
+    weight = 1
+    languageCode = "en-us"
+    languageName = "EN"
     title = "Fedor Kupryakov (divosound) — Sound Design & Music"
     copyright = "© 2026 Fedor Kupryakov (divosound)"
 
     [languages.en.params]
+      author = "Fedor Kupryakov"
       subtitle = "Sound Designer & Composer"
+      homeSubtitle = "Fedor Kupryakov (divosound) — Sound Designer & Composer. Original music, sound design, and audio post-production for commercials, motion design, events, and games."
+      description = "Fedor Kupryakov (divosound) — Sound Designer & Composer. Sound design and original music for Yandex, Mr Porter, Roger Gallet, Aurora, Sila Sveta."
+      keywords = "Fedor Kupryakov, Fyodor Kupryakov, divosound, sound design, sound designer, composer, audio post-production, music production, game audio"
 
-    [languages.en.params.logo]
-      logoText = "divosound"
-      logoHomeLink = "/"
+      [languages.en.params.logo]
+        logoText = "divosound"
+        logoHomeLink = "/"
+        logoCursorColor = "#254441"
+        logoCursorAnimate = "1s"
 
-# Menu configuration
-[menu]
-  [[menu.main]]
-    identifier = "works"
-    name = "Works"
-    url = "/"
-    weight = 1
-  [[menu.main]]
-    identifier = "ru"
-    name = "Саунд-дизайн"
-    url = "/ru/sound-design/"
+    [[languages.en.menu.main]]
+      identifier = "works"
+      name = "Works"
+      url = "/"
+      weight = 1
+    [[languages.en.menu.main]]
+      identifier = "about"
+      name = "About"
+      url = "/about/"
+      weight = 2
+    [[languages.en.menu.main]]
+      identifier = "blog"
+      name = "Blog"
+      url = "/posts/"
+      weight = 3
+    [[languages.en.menu.main]]
+      identifier = "contact"
+      name = "Contact"
+      url = "/contact/"
+      weight = 4
+
+  [languages.ru]
     weight = 2
-  [[menu.main]]
-    identifier = "blog"
-    name = "Blog"
-    url = "/posts/"
-    weight = 3
-  [[menu.main]]
-    identifier = "contact"
-    name = "Contact"
-    url = "/contact/"
-    weight = 4
+    languageCode = "ru-ru"
+    languageName = "RU"
+    title = "Фёдор Купряков (divosound) — Саунд-дизайн и музыка"
+    copyright = "© 2026 Фёдор Купряков (divosound)"
 
-# Social icons
+    [languages.ru.params]
+      author = "Фёдор Купряков (Fedor Kupryakov)"
+      subtitle = "Саунд-дизайнер и композитор"
+      homeSubtitle = "Фёдор Купряков (Fedor Kupryakov, divosound) — саунд-дизайнер и композитор. Саунд-дизайн и музыка на заказ для рекламы, видео, презентаций, ивентов и игр."
+      description = "Фёдор Купряков (Fedor Kupryakov, divosound) — саунд-дизайнер и композитор. Сделать саунд-дизайн и музыку на заказ для рекламы, видео, презентаций и игр. Кейсы: Яндекс, Mr Porter, Roger Gallet, Aurora, Sila Sveta."
+      keywords = "саунд-дизайн, сделать саунд-дизайн, заказать саунд-дизайн, саунд-дизайнер, Фёдор Купряков, Федор Купряков, Fedor Kupryakov, divosound, звуковой дизайн, озвучка рекламы, саунд-дизайн для видео, саунд-дизайн для игр"
+
+      [languages.ru.params.logo]
+        logoText = "divosound"
+        logoHomeLink = "/ru/"
+        logoCursorColor = "#254441"
+        logoCursorAnimate = "1s"
+
+    [[languages.ru.menu.main]]
+      identifier = "works"
+      name = "Работы"
+      url = "/ru/"
+      weight = 1
+    [[languages.ru.menu.main]]
+      identifier = "about"
+      name = "Обо мне"
+      url = "/ru/about/"
+      weight = 2
+    [[languages.ru.menu.main]]
+      identifier = "contact"
+      name = "Контакты"
+      url = "/ru/contact/"
+      weight = 3
+
 [[params.social]]
   name = "telegram"
   url  = "https://t.me/httpdivo"
-
-[params.Logo]
-  LogoHomeLink = "/"
-  logoText = "divosound"
-  logoCursorColor = "#254441"
-  logoCursorAnimate = "1s"

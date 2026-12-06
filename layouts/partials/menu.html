@@ -1,7 +1,7 @@
 <nav class="menu">
     <ul class="menu__inner">
         {{- range .Site.Menus.main.ByWeight -}}
-            <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
         {{- end }}
     </ul>
 </nav>

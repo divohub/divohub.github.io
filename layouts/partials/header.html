@@ -3,7 +3,7 @@
         {{ partial "logo.html" . }}
 
         <span class="header__right">
-            {{- if len .Site.Menus }}
+            {{- if len .Site.Menus.main }}
                 {{ partial "menu.html" . }}
                 <span class="menu-trigger">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -13,11 +13,29 @@
                 </span>
             {{- end }}
 
-            <a href="{{ .Site.BaseURL }}" class="header__text" style="margin-right: 1rem; color: var(--primary); text-decoration: none;"></a>
+            {{- if hugo.IsMultilingual }}
+                {{- $currentLang := .Site.Language.Lang -}}
+                {{- $translations := dict -}}
+                {{- range .AllTranslations -}}
+                    {{- $translations = merge $translations (dict .Site.Language.Lang .RelPermalink) -}}
+                {{- end -}}
+                <span class="lang-switch" aria-label="Language switcher">
+                    {{- range $idx, $lang := .Site.Sites -}}
+                        {{- if gt $idx 0 }}<span class="lang-switch__sep">/</span>{{ end -}}
+                        {{- $code := $lang.Language.Lang -}}
+                        {{- $target := index $translations $code | default $lang.Home.RelPermalink -}}
+                        {{- if eq $code $currentLang -}}
+                            <span class="lang-switch__item is-active">{{ $lang.Language.LanguageName }}</span>
+                        {{- else -}}
+                            <a class="lang-switch__item" href="{{ $target }}" hreflang="{{ $code }}">{{ $lang.Language.LanguageName }}</a>
+                        {{- end -}}
+                    {{- end -}}
+                </span>
+            {{- end }}
 
             {{- if .Site.Params.EnableThemeToggle }}
                 <span class="theme-toggle not-selectable">{{ partial "theme-toggle-icon.html" . }}</span>
-            {{- end}}
+            {{- end }}
         </span>
     </span>
-</header> 
+</header>

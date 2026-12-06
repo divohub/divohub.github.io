@@ -1,5 +1,6 @@
 {{- $pageLang := .Params.lang | default .Site.Language.Lang -}}
-{{- $author := .Params.author | default .Site.Params.author | default "Fedor Kupryakov (Фёдор Купряков)" -}}
+{{- $isRu := eq $pageLang "ru" -}}
+{{- $author := .Params.author | default .Site.Params.author | default "Fedor Kupryakov" -}}
 {{- $desc := "" -}}
 {{- if .IsHome -}}
     {{- $desc = .Site.Params.homeSubtitle | default .Site.Params.description -}}
@@ -28,13 +29,18 @@
     {{- end -}}
 {{- end -}}
 
+{{- $brandSuffix := "Fedor Kupryakov (divosound)" -}}
+{{- if $isRu -}}
+    {{- $brandSuffix = "Фёдор Купряков (divosound)" -}}
+{{- end -}}
+
 {{- $pageTitle := "" -}}
 {{- if .IsHome -}}
     {{- $pageTitle = .Site.Title -}}
 {{- else if in .Title "divosound" -}}
     {{- $pageTitle = .Title -}}
 {{- else -}}
-    {{- $pageTitle = printf "%s — %s" .Title "Fedor Kupryakov (divosound)" -}}
+    {{- $pageTitle = printf "%s — %s" .Title $brandSuffix -}}
 {{- end -}}
 
 <meta charset="UTF-8">
@@ -51,22 +57,25 @@
 <meta name="theme-color" content="{{ .Site.Params.themeColor }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
 
-{{- if or .IsHome (eq .RelPermalink "/ru/sound-design/") }}
-<link rel="alternate" hreflang="en" href="{{ .Site.BaseURL }}" />
-<link rel="alternate" hreflang="ru" href="{{ "ru/sound-design/" | absURL }}" />
-<link rel="alternate" hreflang="x-default" href="{{ .Site.BaseURL }}" />
+{{- if and (not .Params.noindex) .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}" />
+{{- end }}
+{{- range where .AllTranslations "Site.Language.Lang" "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+{{- end }}
 {{- end }}
 
 <title>{{ $pageTitle }}</title>
 
 <!-- OpenGraph -->
-<meta property="og:site_name" content="divosound — Fedor Kupryakov" />
+<meta property="og:site_name" content="{{ if $isRu }}divosound — Фёдор Купряков{{ else }}divosound — Fedor Kupryakov{{ end }}" />
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}" />
 <meta property="og:title" content="{{ $pageTitle }}" />
 <meta property="og:description" content="{{ $desc }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
-<meta property="og:locale" content="{{ if eq $pageLang "ru" }}ru_RU{{ else }}en_US{{ end }}" />
-<meta property="og:locale:alternate" content="{{ if eq $pageLang "ru" }}en_US{{ else }}ru_RU{{ end }}" />
+<meta property="og:locale" content="{{ if $isRu }}ru_RU{{ else }}en_US{{ end }}" />
+<meta property="og:locale:alternate" content="{{ if $isRu }}en_US{{ else }}ru_RU{{ end }}" />
 {{- with $ogImage }}
 <meta property="og:image" content="{{ . }}" />
 {{- end }}
